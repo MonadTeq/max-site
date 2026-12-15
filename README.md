@@ -51,9 +51,13 @@ game-website/
 ├── README.md                     this file
 ├── content/
 │   ├── _index.md                 home page
+│   ├── units.md                  full units, buildings & effects inventory
+│   ├── screens.md                full UI screens inventory
 │   └── catalog.md                catalog example in the inventory style
 ├── static/
-│   └── images/catalog/           example portraits, sprites and effect GIFs
+│   ├── images/catalog/           example portraits, sprites and effect GIFs
+│   ├── images/units/             full unit portraits, sprites and effect GIFs
+│   └── images/screens/           full screen frames
 ├── archetypes/default.md         new-page template
 └── themes/brh/                   the BRH theme (see its README)
 ```
@@ -71,16 +75,24 @@ game-website/
 
 ## Content
 
-The catalog page demonstrates every themed element: the legend, a counts
-table, the classification map, three data tables with badges and thumbnails,
-a Mermaid diagram and a gallery. Its rows are a representative subset of the
-93-entry inventory; the canonical data lives in
-`game-assets/ui/units/README.md`, the `UnitType` enum and the asset manifests.
+The two inventory pages are generated from the standalone inventory pages in
+`game-assets/ui/units/index.html` and `game-assets/ui/screens/index.html`:
+
+- `units.md` carries all 93 entries — 38 units, 35 buildings and 20 effects —
+  with the legend, counts, classification map, three data tables, the Mermaid
+  classification diagram and a frame gallery.
+- `screens.md` carries all 41 active screens and dialogs, the 18 sub-view
+  frames, the screen map, the transition diagram and the reference-only frames.
+
+The catalog page demonstrates every themed element in one place with a
+representative subset of the 93-entry inventory. The canonical data lives in
+`game-assets/ui/units/README.md`, `game-assets/ui/screens/README.md`, the
+`UnitType` and `Screen` enums and the asset manifests.
 
 To add a page, run `hugo new content/<name>.md` from this directory (or copy
 `archetypes/default.md`) and write Markdown with the theme shortcodes. Images
 referenced by `thumb` and `gallery` are served from `static/`; use paths
-relative to the site root, such as `images/catalog/UNT.0002.png`.
+relative to the site root, such as `images/units/UNT.0002.png`.
 
 ## Theme and shortcodes
 
@@ -89,11 +101,11 @@ Quick summary:
 
 | Shortcode | Purpose |
 |---|---|
-| `badge` | Type badge (`unit`, `building`, `effect`, `todo`). |
+| `badge` | Type badge (`unit`, `building`, `effect`, `todo`, `screen`, `popup`). |
 | `id` | Monospaced inventory identifier. |
 | `thumb` | Lightbox-enabled thumbnail for a table cell. |
 | `table` | Wraps a Markdown table and applies an optional class. |
-| `legend` | Badge legend row with overridable descriptions. |
+| `legend` | Badge legend row with overridable descriptions; `kind="screens"` renders the Screen/POPUP row. |
 | `mermaid` | Mermaid diagram with a collapsible source. |
 | `gallery` | Responsive grid of lightbox-enabled images. |
 

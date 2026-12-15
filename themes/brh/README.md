@@ -42,11 +42,11 @@ the layouts; the only inline data URI is the transparent idle-state GIF in
 
 | Shortcode | Usage | Purpose |
 |---|---|---|
-| `badge` | `{{< badge "unit" "Unit" >}}` or `{{< badge kind="unit" text="Unit" >}}` | Type badge: `unit`, `building`, `effect` or `todo`. |
+| `badge` | `{{< badge "unit" "Unit" >}}` or `{{< badge kind="unit" text="Unit" >}}` | Type badge: `unit`, `building`, `effect`, `todo`, `screen` or `popup`. |
 | `id` | `{{< id "UNT.0002" >}}` | Monospaced `.id` inventory identifier. |
 | `thumb` | `{{< thumb "images/catalog/foo.png" "Alt text" >}}` | Lightbox-enabled thumbnail (class `img`). Local paths go through `relURL`. |
 | `table` | `{{< table class="counts" >}}` … markdown table … `{{< /table >}}` | Wraps a Markdown table in `.table-wrap` and adds an optional class. Inline shortcodes in the inner Markdown are supported when the site sets `markup.goldmark.renderer.unsafe = true`. |
-| `legend` | `{{< legend >}}` | The badge legend row; `unit`, `building`, `effect` and `todo` description strings can be overridden. |
+| `legend` | `{{< legend >}}` or `{{< legend kind="screens" >}}` | The badge legend row; `unit`, `building`, `effect` and `todo` description strings can be overridden, and the `screens` kind renders the Screen/POPUP row. |
 | `mermaid` | `{{< mermaid >}}` … Mermaid source … `{{< /mermaid >}}` | Renders a Mermaid diagram and a collapsible copy of its source. |
 | `gallery` | One `path\|alt\|caption` line per image inside `{{< gallery >}}` … `{{< /gallery >}}` | Responsive grid of lightbox-enabled images. The caption is optional. |
 

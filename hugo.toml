@@ -16,9 +16,13 @@ disableKinds = ["taxonomy", "term"]
     pageRef = "/"
     weight = 10
   [[menus.main]]
-    name = "Catalog"
-    pageRef = "/catalog"
+    name = "Units"
+    pageRef = "/units"
     weight = 20
+  [[menus.main]]
+    name = "Screens"
+    pageRef = "/screens"
+    weight = 30
 
 # The table shortcode re-renders its inner Markdown with RenderString, and the
 # catalog content may carry raw HTML ported from the inventory page. Only

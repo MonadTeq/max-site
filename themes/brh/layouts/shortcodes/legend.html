@@ -1,7 +1,17 @@
 {{- /*
   Type legend: the badge row that explains the catalog columns. The four
-  description strings can be overridden with named parameters.
+  description strings can be overridden with named parameters. The "screens"
+  kind swaps the unit/building/effect row for the Screen/POPUP row used by the
+  UI screen inventory.
 */ -}}
+{{- $kind := .Get "kind" | default "units" -}}
+{{- if eq $kind "screens" -}}
+<p class="legend">
+  <span><b>Type:</b></span>
+  <span><span class="badge screen">Screen</span> full-frame surface</span>
+  <span><span class="badge popup">POPUP</span> modal window over a surface</span>
+</p>
+{{- else -}}
 {{- $unit := .Get "unit" | default "mobile (Ground / Amphibious / Air / Sea / Infantry / Alien / Story)" -}}
 {{- $building := .Get "building" | default "structure (Building / Turret / Stationary / Mine)" -}}
 {{- $effect := .Get "effect" | default "(Rubble / Decoration / Explosion / Projectile / Trail)" -}}
@@ -13,3 +23,4 @@
   <span><span class="badge effect">Effect</span> {{ $effect }}</span>
   <span><span class="badge todo">TODO-i</span> {{ $todo }}</span>
 </p>
+{{- end -}}

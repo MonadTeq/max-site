@@ -179,6 +179,17 @@ pre {
   color: #f0a8a8;
 }
 
+/* Screen inventory badges: full-frame surfaces and modal popups. */
+.screen {
+  background: #1f4d2e;
+  color: #a8e6b8;
+}
+
+.popup {
+  background: #4d2e1f;
+  color: #f0c9a8;
+}
+
 .img {
   max-width: 150px;
   height: auto;
