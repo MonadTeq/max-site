@@ -1,0 +1,10 @@
+{{- /*
+  Table wrapper: {{< table >}} ... markdown table ... {{< /table >}}.
+  The optional class is applied to the wrapper (for example "counts", which
+  centers every cell). Inline shortcodes in the inner markdown are rendered
+  before the table is assembled.
+*/ -}}
+{{- $class := .Get "class" | default "" -}}
+<div class="table-wrap{{ with $class }} {{ . }}{{ end }}">
+{{ .Page.RenderString (strings.TrimSpace .Inner) }}
+</div>

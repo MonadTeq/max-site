@@ -1,0 +1,15 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+{{- $description := .Description | default site.Params.description }}
+{{- with $description }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+<meta name="color-scheme" content="dark">
+<meta name="generator" content="Hugo {{ hugo.Version }}">
+{{- $styles := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+{{- $lightbox := resources.Get "js/lightbox.js" | minify | fingerprint }}
+<script src="{{ $lightbox.RelPermalink }}" integrity="{{ $lightbox.Data.Integrity }}" defer></script>
+{{- $mermaid := resources.Get "js/mermaid.js" | minify | fingerprint }}
+<script src="{{ $mermaid.RelPermalink }}" integrity="{{ $mermaid.Data.Integrity }}" defer></script>

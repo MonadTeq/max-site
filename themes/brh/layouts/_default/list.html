@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Content }}
+    <div class="content">{{ . }}</div>
+  {{- end }}
+  {{- with .Pages }}
+    <h2>Pages</h2>
+    <ul class="page-list">
+      {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Summary }} — {{ . | plainify | truncate 180 }}{{ end }}</li>
+      {{- end }}
+    </ul>
+  {{- end }}
+{{ end }}

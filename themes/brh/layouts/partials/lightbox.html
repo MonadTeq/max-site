@@ -1,0 +1,12 @@
+{{- /*
+  Frame preview overlay. The script in assets/js/lightbox.js binds every image
+  with class "img" (table thumbnails and gallery items) to this dialog. The
+  inline source is a transparent 1x1 GIF used as a valid idle-state src.
+*/ -}}
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Frame preview" hidden>
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close preview">×</button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+</div>

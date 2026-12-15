@@ -1,0 +1,8 @@
+{{- /*
+  Type badge: {{< badge "unit" "Unit" >}} or
+  {{< badge kind="unit" text="Unit" >}}. Kinds: unit, building, effect, todo.
+*/ -}}
+{{- $kind := .Get "kind" | default (.Get 0) | default "unit" -}}
+{{- $text := .Get "text" | default (.Get 1) | default $kind -}}
+<span class="badge {{ $kind }}">{{ $text }}</span>
+{{- /* Trim the trailing newline so the badge stays inline in Markdown tables. */ -}}

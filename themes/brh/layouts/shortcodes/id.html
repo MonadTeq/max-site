@@ -1,0 +1,6 @@
+{{- /*
+  Monospaced inventory identifier: {{< id "UNT.0002" >}}.
+*/ -}}
+{{- $value := .Get "value" | default (.Get 0) -}}
+<span class="id">{{ $value }}</span>
+{{- /* Trim the trailing newline so the identifier stays inline in Markdown tables. */ -}}

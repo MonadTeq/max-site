@@ -1,0 +1,29 @@
+{{- /*
+  Image gallery: one item per line, pipe-separated:
+    path/to/image.png|Alt text|caption
+  The caption is optional. Every image gets class "img", so the lightbox
+  binds it exactly like the catalog thumbnails.
+*/ -}}
+<div class="gallery">
+  {{- range (split (strings.TrimSpace .Inner) "\n") -}}
+    {{- $line := strings.TrimSpace . -}}
+    {{- if $line -}}
+      {{- $parts := split $line "|" -}}
+      {{- $src := strings.TrimSpace (index $parts 0) -}}
+      {{- $alt := $src -}}
+      {{- if gt (len $parts) 1 -}}{{- $alt = strings.TrimSpace (index $parts 1) -}}{{- end -}}
+      {{- $caption := "" -}}
+      {{- if gt (len $parts) 2 -}}{{- $caption = strings.TrimSpace (index $parts 2) -}}{{- end -}}
+      {{- $url := $src -}}
+      {{- if not (or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "/")) -}}
+        {{- $url = $src | relURL -}}
+      {{- end -}}
+      <figure class="gallery-item">
+        <img class="img" src="{{ $url }}" alt="{{ $alt }}" loading="lazy">
+        {{- with $caption }}
+          <figcaption>{{ . }}</figcaption>
+        {{- end }}
+      </figure>
+    {{- end -}}
+  {{- end -}}
+</div>

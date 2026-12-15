@@ -1,0 +1,15 @@
+{{- /*
+  Lightbox-enabled thumbnail: {{< thumb "images/foo.png" "Foo sprite" >}} or
+  {{< thumb src="images/foo.png" alt="Foo sprite" >}}. Local paths are
+  resolved through relURL so that a baseURL with a subpath keeps working.
+*/ -}}
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- $alt := .Get "alt" | default (.Get 1) | default $src -}}
+{{- with $src -}}
+  {{- $url := . -}}
+  {{- if not (or (hasPrefix . "http://") (hasPrefix . "https://") (hasPrefix . "/")) -}}
+    {{- $url = . | relURL -}}
+  {{- end -}}
+  <img class="img" src="{{ $url }}" alt="{{ $alt }}" loading="lazy">
+{{- end -}}
+{{- /* Trim trailing whitespace so the thumbnail stays inline in Markdown tables. */ -}}

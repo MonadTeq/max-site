@@ -1,0 +1,16 @@
+{{- /*
+  Mermaid diagram: {{< mermaid >}}flowchart TB ...{{< /mermaid >}}. The source
+  is printed verbatim so that it stays readable when the Mermaid CDN is
+  unreachable; assets/js/mermaid.js replaces the first block with the SVG.
+*/ -}}
+{{- $src := strings.TrimSpace .Inner -}}
+{{- if not $src -}}
+  {{- errorf "mermaid shortcode: empty diagram source in %s" .Page.File.Path -}}
+{{- end -}}
+<div class="mermaid-block">
+  <pre class="mermaid" data-mermaid>{{ $src }}</pre>
+  <details>
+    <summary>Mermaid source</summary>
+    <pre class="mermaid-source">{{ $src }}</pre>
+  </details>
+</div>

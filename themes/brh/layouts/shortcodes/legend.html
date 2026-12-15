@@ -1,0 +1,15 @@
+{{- /*
+  Type legend: the badge row that explains the catalog columns. The four
+  description strings can be overridden with named parameters.
+*/ -}}
+{{- $unit := .Get "unit" | default "mobile (Ground / Amphibious / Air / Sea / Infantry / Alien / Story)" -}}
+{{- $building := .Get "building" | default "structure (Building / Turret / Stationary / Mine)" -}}
+{{- $effect := .Get "effect" | default "(Rubble / Decoration / Explosion / Projectile / Trail)" -}}
+{{- $todo := .Get "todo" | default "no frame or sprite yet" -}}
+<p class="legend">
+  <span><b>Type:</b></span>
+  <span><span class="badge unit">Unit</span> {{ $unit }}</span>
+  <span><span class="badge building">Building</span> {{ $building }}</span>
+  <span><span class="badge effect">Effect</span> {{ $effect }}</span>
+  <span><span class="badge todo">TODO-i</span> {{ $todo }}</span>
+</p>

@@ -1,0 +1,28 @@
+# Site configuration for the M.A.X.: Beyond Rust Horizon support site.
+# Replace baseURL with the deployed URL before publishing.
+baseURL = "https://example.org/"
+defaultContentLanguage = "en"
+title = "M.A.X.: Beyond Rust Horizon — support site"
+theme = "brh"
+# The site has no taxonomy pages yet.
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Support site for M.A.X.: Beyond Rust Horizon — unit inventory, guides and reference material."
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Catalog"
+    pageRef = "/catalog"
+    weight = 20
+
+# The table shortcode re-renders its inner Markdown with RenderString, and the
+# catalog content may carry raw HTML ported from the inventory page. Only
+# trusted, repository-authored content feeds this site.
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true

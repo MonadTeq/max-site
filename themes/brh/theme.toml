@@ -1,0 +1,10 @@
+# BRH — the dark, data-first Hugo theme of the M.A.X.: Beyond Rust Horizon
+# support site. It ports the visual language of the unit inventory page at
+# game-assets/ui/units/index.html.
+name = "brh"
+license = "GPL-3.0-or-later"
+description = "Dark, data-first Hugo theme with sticky tables, type badges, a pixel-art lightbox and Mermaid diagrams."
+min_version = "0.120.0"
+
+[author]
+  name = "M.A.X.: Beyond Rust Horizon"
