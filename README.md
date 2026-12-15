@@ -53,7 +53,10 @@ game-website/
 │   ├── _index.md                 home page
 │   ├── units.md                  full units, buildings & effects inventory
 │   ├── screens.md                full UI screens inventory
-│   └── catalog.md                catalog example in the inventory style
+│   ├── catalog.md                catalog example in the inventory style
+│   └── dev/                      Development section
+│       ├── _index.md             section hub
+│       └── *.md                  build, architecture, engine, AI, determinism, ...
 ├── static/
 │   ├── images/catalog/           example portraits, sprites and effect GIFs
 │   ├── images/units/             full unit portraits, sprites and effect GIFs
@@ -88,6 +91,22 @@ The catalog page demonstrates every themed element in one place with a
 representative subset of the 93-entry inventory. The canonical data lives in
 `game-assets/ui/units/README.md`, `game-assets/ui/screens/README.md`, the
 `UnitType` and `Screen` enums and the asset manifests.
+
+The Development section in `content/dev/` ports the developer pages of the
+project wiki (`wiki/Dev-*.md`) and routes to the canon under `docs/`:
+
+- `_index.md` — the hub: reading paths by task and by role, the canon index
+  and the FAQ.
+- `build.md`, `architecture.md`, `engine.md`, `ai.md`, `determinism.md`,
+  `domain-model.md`, `contributing.md`, `qa-and-ci.md`, `network.md`,
+  `documentation.md`, `analysis-and-re.md`, `remaster.md`, `performance.md`
+  and `release.md`.
+
+Each page carries the canonical `**Canon:**` block with absolute `blob/master`
+links, links its `Dev-*` wiki source, and opens wiki-only references (the
+player hub, the oracle hub, the glossary and the quick start) on GitHub. The
+Development entry is declared in `hugo.toml` with `pageRef = "/dev"`; the
+section hub lists the child pages through the theme's section list.
 
 To add a page, run `hugo new content/<name>.md` from this directory (or copy
 `archetypes/default.md`) and write Markdown with the theme shortcodes. Images

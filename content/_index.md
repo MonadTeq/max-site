@@ -15,3 +15,5 @@ The site hosts two complete inventories:
 - [UI screens](screens/) — the 41 screens and dialogs, the 18 sub-view frames and the screen transition diagram.
 
 The [catalog example](catalog/) shows every themed element in one place.
+
+The [Development](dev/) section collects the developer reference — build, architecture, engine, AI, determinism, domain model, contributing, QA and CI, the network protocol, the documentation system, the remaster, performance, release engineering and analysis — with reading paths by role and by task.
