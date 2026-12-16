@@ -1,6 +1,7 @@
 # Site configuration for the M.A.X.: Beyond Rust Horizon support site.
-# Replace baseURL with the deployed URL before publishing.
-baseURL = "https://example.org/"
+# Public URL of the GitHub Pages project site (MonadTeq/max-site). The brh theme
+# resolves assets through relURL, so the /max-site/ subpath is supported.
+baseURL = "https://monadteq.github.io/max-site/"
 defaultContentLanguage = "en"
 title = "M.A.X.: Beyond Rust Horizon — support site"
 theme = "brh"

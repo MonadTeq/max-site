@@ -9,44 +9,49 @@ Mermaid diagrams.
 
 ## Requirements
 
-- Hugo 0.120 or later (standard edition, the extended edition is not required).
+- Hugo 0.172.3 (standard edition, the extended edition is not required); the
+  Pages workflow pins this version.
 - This repository checkout; the theme lives in `themes/brh/` and needs no
   external downloads. No Node.js or npm is involved.
 
 ## Build and preview
 
-From the repository root:
+The site root is the root of the `max-site` repository. When the site is
+checked out inside the superproject it lives in `game-website/`; run the
+commands from the superproject root with `--source game-website`.
 
-```sh
-hugo server --source game-website
-```
-
-From this directory:
+From a standalone `max-site` checkout (or from this directory inside the
+superproject):
 
 ```sh
 hugo server
 ```
 
+From the superproject root:
+
+```sh
+hugo server --source game-website
+```
+
 Hugo prints the local URL (by default `http://localhost:1313/`). Drafts are
 included with `-D`.
 
-Production build:
+Production build (warnings treated as errors, matching the Pages workflow):
 
 ```sh
-hugo --source game-website --minify
+hugo --minify --panicOnWarning
 ```
 
-The generated site is written to `game-website/public/`, which is ignored by
-Git. Run a build with warnings treated as errors before publishing:
-
-```sh
-hugo --source game-website --panicOnWarning
-```
+Inside the superproject, add `--source game-website`. The generated site is
+written to `public/` (`game-website/public/` inside the superproject), which is
+ignored by Git.
 
 ## Layout
 
 ```text
 game-website/
+├── .github/
+│   └── workflows/pages.yml       GitHub Pages build and deploy
 ├── hugo.toml                     site configuration
 ├── README.md                     this file
 ├── content/
@@ -67,14 +72,55 @@ game-website/
 
 ## Configuration
 
-- `baseURL` is a placeholder (`https://example.org/`); set it to the deployed
-  support-site URL before publishing.
+- `baseURL` is `https://monadteq.github.io/max-site/` — the GitHub Pages
+  project site for `MonadTeq/max-site`. The theme resolves stylesheet, script
+  and image URLs through `RelPermalink`/`relURL`, so the `/max-site/` subpath
+  is preserved. A custom domain would require a `static/CNAME` file and a
+  matching `baseURL`.
 - `theme = "brh"` selects the in-repository theme.
 - `[menus]` defines the header links; `pageRef` resolves each entry to a page.
 - `[markup.goldmark.renderer] unsafe = true` lets the table shortcode
   re-render its inner Markdown (which may contain inline shortcode output),
   and allows raw HTML ported from the legacy inventory page. Only trusted,
   repository-authored content feeds this site.
+
+## Publishing
+
+The site is published to GitHub Pages at
+<https://monadteq.github.io/max-site/> by the `Pages` workflow in
+`.github/workflows/pages.yml`. The workflow lives in the `max-site` repository
+itself; the superproject mounts that repository as the `game-website` submodule,
+so the superproject's `.github/workflows/` neither builds nor publishes this
+site. The site is built from content, static images and the in-repository `brh`
+theme only — no game data is needed.
+
+Pushes to `main` that touch the site (and manual `workflow_dispatch` runs)
+execute the workflow:
+
+1. `actions/checkout` checks out the `max-site` repository.
+2. `peaceiris/actions-hugo` installs the pinned Hugo 0.172.3, standard edition.
+3. `hugo --minify --panicOnWarning` builds `public/`.
+4. `actions/upload-pages-artifact` packages `public/`, and
+   `actions/deploy-pages` publishes the artifact to GitHub Pages through the
+   `github-pages` environment.
+
+One-time GitHub Pages setup for `MonadTeq/max-site`:
+
+- **Source: GitHub Actions** — Settings → Pages → Build and deployment →
+  Source: `GitHub Actions`. The workflow uses OIDC deployment
+  (`pages: write`, `id-token: write`) and does not create a `gh-pages` branch.
+- **Source: Deploy from a branch (`gh-pages`)** — if branch-based publishing is
+  preferred, set Source to `Deploy from a branch` and the branch to `gh-pages`.
+  That setup requires the workflow to publish `public/` to the `gh-pages`
+  branch (for example with `peaceiris/actions-gh-pages`) instead of using
+  `actions/deploy-pages`; it is not the current configuration.
+- If a deployment environment protection rule is enabled, approve the
+  `github-pages` deployment.
+
+The deployed site's canonical URL is the `baseURL` in `hugo.toml`
+(`https://monadteq.github.io/max-site/`), a project site on the
+`monadteq.github.io` domain. `.github/workflows/pages.yml` builds only from the
+max-site repository contents; no game assets or superproject data are copied in.
 
 ## Content
 

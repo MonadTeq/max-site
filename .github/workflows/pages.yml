@@ -1,0 +1,73 @@
+name: Pages
+
+# Builds the support site with Hugo and deploys it to GitHub Pages.
+#
+# This workflow lives in the max-site repository (public URL
+# https://monadteq.github.io/max-site/), which the superproject mounts as the
+# game-website submodule. The site root is this repository root: hugo.toml, the
+# content, the static images and the brh theme are all checked out here, so no
+# superproject files and no game data are required.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'hugo.toml'
+      - 'content/**'
+      - 'static/**'
+      - 'themes/**'
+      - 'archetypes/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  # Never cancel an in-flight Pages deployment; let it finish, then deploy the
+  # latest queued commit.
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the site repository
+        uses: actions/checkout@v7
+        with:
+          # The site has no submodules; the brh theme is in this repository.
+          submodules: false
+
+      - name: Set up Hugo 0.172.3 (standard edition)
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.172.3'
+          extended: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build the site
+        run: hugo --minify --panicOnWarning
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
