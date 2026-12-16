@@ -3,7 +3,7 @@
 # resolves assets through relURL, so the /max-site/ subpath is supported.
 baseURL = "https://monadteq.github.io/max-site/"
 defaultContentLanguage = "en"
-title = "M.A.X.: Beyond Rust Horizon — support site"
+title = "M.A.X.: Beyond Rust Horizon"
 theme = "brh"
 # The site has no taxonomy pages yet.
 disableKinds = ["taxonomy", "term"]
@@ -13,21 +13,29 @@ disableKinds = ["taxonomy", "term"]
 
 [menus]
   [[menus.main]]
+    name = "Wiki"
+    url = "https://github.com/MonadTeq/max-beyond-horizon/wiki"
+    weight = 10
+  [[menus.main]]
+    name = "Releases"
+    url = "https://github.com/MonadTeq/max-beyond-horizon/releases"
+    weight = 20
+  [[menus.main]]
     name = "Home"
     pageRef = "/"
-    weight = 10
+    weight = 30
   [[menus.main]]
     name = "Units"
     pageRef = "/units"
-    weight = 20
+    weight = 40
   [[menus.main]]
     name = "Screens"
     pageRef = "/screens"
-    weight = 30
+    weight = 50
   [[menus.main]]
     name = "Development"
     pageRef = "/dev"
-    weight = 40
+    weight = 60
 
 # The table shortcode re-renders its inner Markdown with RenderString, and the
 # catalog content may carry raw HTML ported from the inventory page. Only

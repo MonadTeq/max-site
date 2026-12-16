@@ -1,5 +1,5 @@
 ---
-title: "Support site"
+title: "Overview"
 description: "Home of the M.A.X.: Beyond Rust Horizon support site."
 ---
 

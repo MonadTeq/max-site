@@ -78,7 +78,10 @@ game-website/
   is preserved. A custom domain would require a `static/CNAME` file and a
   matching `baseURL`.
 - `theme = "brh"` selects the in-repository theme.
-- `[menus]` defines the header links; `pageRef` resolves each entry to a page.
+- `[menus]` defines the header links in weight order: `Wiki`, `Releases`,
+  `Home`, `Units`, `Screens`, `Development`. The external `Wiki` and `Releases`
+  entries use `url` to point at the project wiki and releases on GitHub; the
+  internal entries use `pageRef`, which resolves each entry to a page.
 - `[markup.goldmark.renderer] unsafe = true` lets the table shortcode
   re-render its inner Markdown (which may contain inline shortcode output),
   and allows raw HTML ported from the legacy inventory page. Only trusted,
