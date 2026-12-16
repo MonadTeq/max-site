@@ -63,7 +63,7 @@ game-website/
 │       ├── _index.md             section hub
 │       └── *.md                  build, architecture, engine, AI, determinism, ...
 ├── static/
-│   ├── images/catalog/           example portraits, sprites and effect GIFs
+│   ├── images/catalog/           example portraits, HUD previews, sprites and effect GIFs
 │   ├── images/units/             full unit portraits, HUD previews, sprites and effect GIFs
 │   └── images/screens/           full screen frames
 ├── archetypes/default.md         new-page template
@@ -132,7 +132,8 @@ The two inventory pages are generated from the standalone inventory pages in
 
 - `units.md` carries all 93 entries — 38 units, 35 buildings and 20 effects —
   with the legend, counts, classification map, three data tables (Portrait,
-  Preview for the 70 units and buildings with an `F_*` FLC, and Sprite), the
+  Preview for the 70 units and buildings with an `F_*` FLC — animated GIFs for
+  multi-frame FLCs and static PNGs for single-frame FLCs — and Sprite), the
   Mermaid classification diagram and a frame gallery.
 - `screens.md` carries all 41 active screens and dialogs, the 18 sub-view
   frames, the screen map, the transition diagram and the reference-only frames.
