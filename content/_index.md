@@ -18,7 +18,7 @@ The Klei port, [M.A.X. Port](https://github.com/klei1984/max), is an open-source
 BRH rebuilds the client in Rust around three goals:
 
 - **A deterministic 1:1 simulation.** The whole simulation is ported bit-for-bit from the C++ reference and verified against the original game, with the same RNG (Xoshiro128\*\*), CRC16 barriers and a replay matched byte-for-byte ([Determinism, snapshot and CRC]({{< relref "/dev/determinism" >}})).
-- **Parity with the original.** The original's mechanics and 1:1 visual parity are preserved, while the client is rebuilt as a clean, modular workspace (`max_core`, `max_net`, `max_assets`, `max_render`, `max_app`) with strict boundaries.
+- **Core mechanics preserved.** The original's core mechanics are preserved, while the client is rebuilt as a clean, modular workspace (`max_core`, `max_net`, `max_assets`, `max_render`, `max_app`) with strict boundaries. The interface is not a pixel-for-pixel copy of the original: it is rebuilt for the modern stack and adds a few quality-of-life improvements.
 - **A modern stack.** Rust and SDL3, a host-client star network, a binary protocol, and automated QA with golden frames, scripted scenarios and CI.
 
 The site runs on the custom `brh` theme, which ports the visual language of the unit inventory at `game-assets/ui/units/index.html`: a dark palette, compact data tables with sticky headers, type badges, count summaries, a pixel-art lightbox and Mermaid diagrams.
