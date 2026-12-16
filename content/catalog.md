@@ -3,19 +3,19 @@ title: "Units, buildings & effects — catalog example"
 description: "Catalog example for the BRH Hugo theme: type badges, sticky tables, counts, a legend, a lightbox and a Mermaid diagram."
 ---
 
-This catalog example reproduces the layout of the complete inventory at `game-assets/ui/units/index.html`: the same dark palette, type badges, sticky table headers, count summary, legend, lightbox and Mermaid diagram. The rows below are a representative subset of the 93-entry inventory; the complete data comes from the `UnitType` enum and the asset manifests.
+This catalog example reproduces the layout of the complete inventory at `game-assets/ui/units/index.html`: the same dark palette, type badges, sticky table headers, count summary, legend, lightbox and Mermaid diagram. The rows below are a representative subset of the 93-entry inventory with portraits, in-game HUD previews, sprites and effect GIFs; the complete data comes from the `UnitType` enum and the asset manifests.
 
 {{< legend >}}
 
 ## Summary
 
 {{< table class="counts" >}}
-| Total | Units | Buildings | Effects | With frame | With sprite | TODO-i |
-| --- | --- | --- | --- | --- | --- | --- |
-| 9 | 3 | 3 | 3 | 8 | 5 | 1 |
+| Total | Units | Buildings | Effects | With frame | With preview | With sprite | TODO-i |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 9 | 3 | 3 | 3 | 8 | 5 | 5 | 1 |
 {{< /table >}}
 
-Every example entry has a portrait frame except `UNT.0001` (Master Builder), which has no `P_*` portrait, no sprite and no FLC in the resources. The Sprite column shows a canonical sprite frame for the five units and buildings that have one; the three effects link animated GIFs and omit the Sprite column.
+Every example entry has a portrait frame except `UNT.0001` (Master Builder), which has no `P_*` portrait, no sprite and no FLC in the resources. The Preview column shows the in-game HUD corner frame for the five units and buildings that have an FLC; `UNT.0001` carries a `no preview` badge. The Sprite column shows a canonical sprite frame for the five units and buildings that have one; the three effects link animated GIFs and omit the Preview and Sprite columns.
 
 ## Classification map
 
@@ -39,27 +39,27 @@ EFF.*  Effects & decorations                                              3
 ## Units
 
 {{< table >}}
-| ID | Type | Image | Sprite | Description |
-| --- | --- | --- | --- | --- |
-| {{< id "UNT.0001" >}} | {{< badge "todo" "TODO-i" >}} | {{< badge "todo" "no frame" >}} | {{< badge "todo" "no sprite" >}} | **Master Builder** (`MasterBuilder`) — `MASTER`; story decoration, removed/hidden. No `P_*` portrait, sprite or FLC in the resources. |
-| {{< id "UNT.0002" >}} | {{< badge "unit" "Amphibious" >}} | {{< thumb "images/catalog/UNT.0002.png" "UNT.0002 Constructor" >}} | {{< thumb "images/catalog/UNT.0002-sprite.png" "UNT.0002 Constructor sprite" >}} | **Constructor** (`Constructor`) — `CONSTRCT`; large amphibious construction vehicle. |
-| {{< id "UNT.0004" >}} | {{< badge "unit" "Ground" >}} | {{< thumb "images/catalog/UNT.0004.png" "UNT.0004 Tank" >}} | {{< thumb "images/catalog/UNT.0004-sprite.png" "UNT.0004 Tank sprite" >}} | **Tank** (`Tank`) — `TANK`; heavily armoured front-line fighting vehicle. |
+| ID | Type | Portrait | Preview | Sprite | Description |
+| --- | --- | --- | --- | --- | --- |
+| {{< id "UNT.0001" >}} | {{< badge "todo" "TODO-i" >}} | {{< badge "todo" "no frame" >}} | {{< badge "todo" "no preview" >}} | {{< badge "todo" "no sprite" >}} | **Master Builder** (`MasterBuilder`) — `MASTER`; story decoration, removed/hidden. No `P_*` portrait, sprite or FLC in the resources. |
+| {{< id "UNT.0002" >}} | {{< badge "unit" "Amphibious" >}} | {{< thumb "images/catalog/UNT.0002.png" "UNT.0002 Constructor" >}} | {{< thumb "images/catalog/UNT.0002-preview.png" "UNT.0002 Constructor preview" >}} | {{< thumb "images/catalog/UNT.0002-sprite.png" "UNT.0002 Constructor sprite" >}} | **Constructor** (`Constructor`) — `CONSTRCT`; large amphibious construction vehicle. |
+| {{< id "UNT.0004" >}} | {{< badge "unit" "Ground" >}} | {{< thumb "images/catalog/UNT.0004.png" "UNT.0004 Tank" >}} | {{< thumb "images/catalog/UNT.0004-preview.png" "UNT.0004 Tank preview" >}} | {{< thumb "images/catalog/UNT.0004-sprite.png" "UNT.0004 Tank sprite" >}} | **Tank** (`Tank`) — `TANK`; heavily armoured front-line fighting vehicle. |
 {{< /table >}}
 
 ## Buildings & stationary structures
 
 {{< table >}}
-| ID | Type | Image | Sprite | Description |
-| --- | --- | --- | --- | --- |
-| {{< id "BLD.0002" >}} | {{< badge "building" "Building" >}} | {{< thumb "images/catalog/BLD.0002.png" "BLD.0002 Power Station" >}} | {{< thumb "images/catalog/BLD.0002-sprite.png" "BLD.0002 Power Station sprite" >}} | **Power Station** (`PowerStation`) — `POWERSTN`; 2×2, 6 fuel → 6 power. |
-| {{< id "BLD.0005" >}} | {{< badge "building" "Building" >}} | {{< thumb "images/catalog/BLD.0005.png" "BLD.0005 Monopole Mine" >}} | {{< thumb "images/catalog/BLD.0005-sprite.png" "BLD.0005 Monopole Mine sprite" >}} | **Monopole Mine** (`MonopoleMine`) — `SHIELDGN`; 2×2 alien derelict, not buildable by the player. |
-| {{< id "BLD.0027" >}} | {{< badge "building" "Turret" >}} | {{< thumb "images/catalog/BLD.0027.png" "BLD.0027 Gun Turret" >}} | {{< thumb "images/catalog/BLD.0027-sprite.png" "BLD.0027 Gun Turret sprite" >}} | **Gun Turret** (`GunTurret`) — `GUNTURRT`; stationary armoured gun. |
+| ID | Type | Portrait | Preview | Sprite | Description |
+| --- | --- | --- | --- | --- | --- |
+| {{< id "BLD.0002" >}} | {{< badge "building" "Building" >}} | {{< thumb "images/catalog/BLD.0002.png" "BLD.0002 Power Station" >}} | {{< thumb "images/catalog/BLD.0002-preview.png" "BLD.0002 Power Station preview" >}} | {{< thumb "images/catalog/BLD.0002-sprite.png" "BLD.0002 Power Station sprite" >}} | **Power Station** (`PowerStation`) — `POWERSTN`; 2×2, 6 fuel → 6 power. |
+| {{< id "BLD.0005" >}} | {{< badge "building" "Building" >}} | {{< thumb "images/catalog/BLD.0005.png" "BLD.0005 Monopole Mine" >}} | {{< thumb "images/catalog/BLD.0005-preview.png" "BLD.0005 Monopole Mine preview" >}} | {{< thumb "images/catalog/BLD.0005-sprite.png" "BLD.0005 Monopole Mine sprite" >}} | **Monopole Mine** (`MonopoleMine`) — `SHIELDGN`; 2×2 alien derelict, not buildable by the player. |
+| {{< id "BLD.0027" >}} | {{< badge "building" "Turret" >}} | {{< thumb "images/catalog/BLD.0027.png" "BLD.0027 Gun Turret" >}} | {{< thumb "images/catalog/BLD.0027-preview.png" "BLD.0027 Gun Turret preview" >}} | {{< thumb "images/catalog/BLD.0027-sprite.png" "BLD.0027 Gun Turret sprite" >}} | **Gun Turret** (`GunTurret`) — `GUNTURRT`; stationary armoured gun. |
 {{< /table >}}
 
 ## Effects & decorations
 
 {{< table >}}
-| ID | Type | Image | Description |
+| ID | Type | Portrait | Description |
 | --- | --- | --- | --- |
 | {{< id "EFF.0001" >}} | {{< badge "effect" "Rubble" >}} | {{< thumb "images/catalog/EFF.0001.gif" "EFF.0001 Large Rubble" >}} | **Large Rubble** (`LargeRubble`) — `LRGRUBLE`; large debris. |
 | {{< id "EFF.0009" >}} | {{< badge "effect" "Explosion" >}} | {{< thumb "images/catalog/EFF.0009.gif" "EFF.0009 Land Explosion" >}} | **Land Explosion** (`LandExplosion`) — `LNDEXPLD`; ground explosion effect. |

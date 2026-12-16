@@ -203,8 +203,8 @@ pre {
   outline-offset: 2px;
 }
 
-/* Center previews in a cell: portraits sit in the Image column, sprites in
-   the Sprite column; both render as an inline "img" shortcode in the cell. */
+/* Center images in a cell: portraits, HUD previews and sprites all render as
+   an inline "img" shortcode in their columns. */
 td:has(> .img) {
   vertical-align: middle;
   text-align: center;
